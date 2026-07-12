@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoSphere — Enterprise ESG Management Platform</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+/* Self-contained icon set (inlined from lucide-icons, no external CDN dependency). */
+const ICONS = {"accessibility": "<circle cx=\"16\" cy=\"4\" r=\"1\" /><path d=\"m18 19 1-7-6 1\" /><path d=\"m5 8 3-3 5.5 3-2.36 3.5\" /><path d=\"M4.24 14.5a5 5 0 0 0 6.88 6\" /><path d=\"M13.76 17.5a5 5 0 0 0-6.88-6\" />", "alert-circle": "<circle cx=\"12\" cy=\"12\" r=\"10\" /><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\" /><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\" />", "award": "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\" /><circle cx=\"12\" cy=\"8\" r=\"6\" />", "bell": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\" /><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\" />", "building-2": "<path d=\"M10 12h4\" /><path d=\"M10 8h4\" /><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /><path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" /><path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" />", "calculator": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /><path d=\"M16 10h.01\" /><path d=\"M12 10h.01\" /><path d=\"M8 10h.01\" /><path d=\"M12 14h.01\" /><path d=\"M8 14h.01\" /><path d=\"M12 18h.01\" /><path d=\"M8 18h.01\" />", "check-check": "<path d=\"M18 6 7 17l-5-5\" /><path d=\"m22 10-7.5 7.5L13 16\" />", "check-circle": "<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m9 12 2 2 4-4\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "circle-slash": "<circle cx=\"12\" cy=\"12\" r=\"10\" /><line x1=\"9\" x2=\"15\" y1=\"15\" y2=\"9\" />", "clipboard-check": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /><path d=\"m9 14 2 2 4-4\" />", "download": "<path d=\"M12 15V3\" /><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /><path d=\"m7 10 5 5 5-5\" />", "file-bar-chart": "<path d=\"M12 16v5\" /><path d=\"M16 14.639V21\" /><path d=\"M20 10.656V21\" /><path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\" /><path d=\"M4 18.463V21\" /><path d=\"M8 14.656V21\" />", "file-check-2": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /><path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /><path d=\"m9 15 2 2 4-4\" />", "file-text": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /><path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /><path d=\"M10 9H8\" /><path d=\"M16 13H8\" /><path d=\"M16 17H8\" />", "flame": "<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\" />", "gauge-circle": "<path d=\"m12 14 4-4\" /><path d=\"M3.34 19a10 10 0 1 1 17.32 0\" />", "gift": "<path d=\"M12 7v14\" /><path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\" /><path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\" /><rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\" />", "hand-heart": "<path d=\"M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16\" /><path d=\"m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95\" /><path d=\"m2 15 6 6\" /><path d=\"m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91\" />", "heart-handshake": "<path d=\"M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762\" />", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 16v-4\" /><path d=\"M12 8h.01\" />", "layout-dashboard": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" /><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" /><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" /><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />", "leaf": "<path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z\" /><path d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\" />", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /><path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />", "log-in": "<path d=\"m10 17 5-5-5-5\" /><path d=\"M15 12H3\" /><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\" />", "log-out": "<path d=\"m16 17 5-5-5-5\" /><path d=\"M21 12H9\" /><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" />", "mail": "<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\" /><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" />", "moon": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />", "panel-left-close": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /><path d=\"M9 3v18\" /><path d=\"m16 15-3-3 3-3\" />", "panel-left-open": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /><path d=\"M9 3v18\" /><path d=\"m14 9 3 3-3 3\" />", "paperclip": "<path d=\"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551\" />", "party-popper": "<path d=\"M5.8 11.3 2 22l10.7-3.79\" /><path d=\"M4 3h.01\" /><path d=\"M22 8h.01\" /><path d=\"M15 2h.01\" /><path d=\"M22 20h.01\" /><path d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\" /><path d=\"m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17\" /><path d=\"m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7\" /><path d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\" />", "plus": "<path d=\"M5 12h14\" /><path d=\"M12 5v14\" />", "refresh-ccw": "<path d=\"M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /><path d=\"M3 3v5h5\" /><path d=\"M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16\" /><path d=\"M16 16h5v5\" />", "scale": "<path d=\"M12 3v18\" /><path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\" /><path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\" /><path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\" /><path d=\"M7 21h10\" />", "search": "<path d=\"m21 21-4.34-4.34\" /><circle cx=\"11\" cy=\"11\" r=\"8\" />", "send": "<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\" /><path d=\"m21.854 2.147-10.94 10.939\" />", "settings-2": "<path d=\"M14 17H5\" /><path d=\"M19 7h-9\" /><circle cx=\"17\" cy=\"17\" r=\"3\" /><circle cx=\"7\" cy=\"7\" r=\"3\" />", "sheet": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /><line x1=\"3\" x2=\"21\" y1=\"9\" y2=\"9\" /><line x1=\"3\" x2=\"21\" y1=\"15\" y2=\"15\" /><line x1=\"9\" x2=\"9\" y1=\"9\" y2=\"21\" /><line x1=\"15\" x2=\"15\" y1=\"9\" y2=\"21\" />", "shield-alert": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /><path d=\"M12 8v4\" /><path d=\"M12 16h.01\" />", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /><path d=\"m9 12 2 2 4-4\" />", "sliders-horizontal": "<path d=\"M10 5H3\" /><path d=\"M12 19H3\" /><path d=\"M14 3v4\" /><path d=\"M16 17v4\" /><path d=\"M21 12h-9\" /><path d=\"M21 19h-5\" /><path d=\"M21 5h-7\" /><path d=\"M8 10v4\" /><path d=\"M8 12H3\" />", "sparkles": "<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /><path d=\"M20 2v4\" /><path d=\"M22 4h-4\" /><circle cx=\"4\" cy=\"20\" r=\"2\" />", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\" /><path d=\"M12 2v2\" /><path d=\"M12 20v2\" /><path d=\"m4.93 4.93 1.41 1.41\" /><path d=\"m17.66 17.66 1.41 1.41\" /><path d=\"M2 12h2\" /><path d=\"M20 12h2\" /><path d=\"m6.34 17.66-1.41 1.41\" /><path d=\"m19.07 4.93-1.41 1.41\" />", "swords": "<polyline points=\"14.5 17.5 3 6 3 3 6 3 17.5 14.5\" /><line x1=\"13\" x2=\"19\" y1=\"19\" y2=\"13\" /><line x1=\"16\" x2=\"20\" y1=\"16\" y2=\"20\" /><line x1=\"19\" x2=\"21\" y1=\"21\" y2=\"19\" /><polyline points=\"14.5 6.5 18 3 21 3 21 6 17.5 9.5\" /><line x1=\"5\" x2=\"9\" y1=\"14\" y2=\"18\" /><line x1=\"7\" x2=\"4\" y1=\"17\" y2=\"20\" /><line x1=\"3\" x2=\"5\" y1=\"19\" y2=\"21\" />", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\" /><circle cx=\"12\" cy=\"12\" r=\"6\" /><circle cx=\"12\" cy=\"12\" r=\"2\" />", "trending-down": "<path d=\"M16 17h6v-6\" /><path d=\"m22 17-8.5-8.5-5 5L2 7\" />", "trending-up": "<path d=\"M16 7h6v6\" /><path d=\"m22 7-8.5 8.5-5-5L2 17\" />", "trophy": "<path d=\"M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978\" /><path d=\"M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978\" /><path d=\"M18 9h1.5a1 1 0 0 0 0-5H18\" /><path d=\"M4 22h16\" /><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\" /><path d=\"M6 9H4.5a1 1 0 0 1 0-5H6\" />", "upload-cloud": "<path d=\"M12 13v8\" /><path d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242\" /><path d=\"m8 17 4-4 4 4\" />", "user-plus": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><circle cx=\"9\" cy=\"7\" r=\"4\" /><line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\" /><line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\" />", "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /><circle cx=\"12\" cy=\"7\" r=\"4\" />", "users-round": "<path d=\"M18 21a8 8 0 0 0-16 0\" /><circle cx=\"10\" cy=\"8\" r=\"5\" /><path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /><circle cx=\"9\" cy=\"7\" r=\"4\" />", "x": "<path d=\"M18 6 6 18\" /><path d=\"m6 6 12 12\" />"};
+window.lucide = {
+  createIcons: function(){
+    document.querySelectorAll('[data-lucide]').forEach(function(el){
+      if(el.tagName === 'svg') return;
+      const name = el.getAttribute('data-lucide');
+      const inner = ICONS[name];
+      if(!inner) return;
+      const style = el.getAttribute('style') || '';
+      const cls = el.getAttribute('class') || '';
+      const span = document.createElement('span');
+      span.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="' + name + '" style="' + style.replace(/"/g,'&quot;') + ';display:inline-block;vertical-align:-3px;flex-shrink:0" class="' + cls + '">' + inner + '</svg>';
+      el.replaceWith(span.firstChild);
+    });
+  }
+};
+</script>
+<style>
+:root{
+  --emerald-50:#ecfdf5; --emerald-100:#d1fae5; --emerald-200:#a7f3d0; --emerald-400:#34d399;
+  --emerald-500:#10b981; --emerald-600:#059669; --emerald-700:#047857; --emerald-900:#064e3b;
+  --blue-500:#3b82f6; --blue-600:#2563eb;
+  --amber-500:#f59e0b; --red-500:#ef4444;
+  --bg:#f6f8f7; --surface:#ffffff; --surface-2:#f1f5f3; --border:#e4e9e6;
+  --text:#0f172a; --text-2:#475569; --text-3:#94a3b8;
+  --radius:14px; --radius-sm:9px;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.04),0 1px 1px rgba(15,23,42,.03);
+  --shadow-md:0 4px 16px rgba(15,23,42,.06),0 2px 6px rgba(15,23,42,.04);
+  --shadow-lg:0 20px 48px rgba(15,23,42,.10),0 6px 18px rgba(15,23,42,.06);
+}
+html.dark{
+  --bg:#0b1210; --surface:#111a17; --surface-2:#16211d; --border:#1f2d27;
+  --text:#eef4f1; --text-2:#a7b6b0; --text-3:#6b7c75;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3); --shadow-md:0 4px 16px rgba(0,0,0,.35); --shadow-lg:0 20px 48px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);transition:background .25s ease,color .25s ease;}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lexend:wght@500;600;700;800&display=swap');
+h1,h2,h3,.font-display{font-family:'Lexend','Inter',sans-serif;}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:8px}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);}
+.card-hover{transition:transform .18s ease, box-shadow .18s ease;}
+.card-hover:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:10px;font-weight:600;font-size:13.5px;cursor:pointer;border:1px solid transparent;transition:all .15s ease;}
+.btn-primary{background:linear-gradient(135deg,var(--emerald-500),var(--emerald-600));color:white;box-shadow:0 2px 10px rgba(16,185,129,.35);}
+.btn-primary:hover{filter:brightness(1.06);transform:translateY(-1px);}
+.btn-outline{background:var(--surface);border-color:var(--border);color:var(--text);}
+.btn-outline:hover{background:var(--surface-2);}
+.btn-ghost{background:transparent;color:var(--text-2);}
+.btn-ghost:hover{background:var(--surface-2);color:var(--text);}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:100px;font-size:11.5px;font-weight:700;letter-spacing:.2px;}
+.pill-green{background:var(--emerald-100);color:var(--emerald-700);} html.dark .pill-green{background:rgba(16,185,129,.15);color:var(--emerald-400);}
+.pill-blue{background:#dbeafe;color:#1d4ed8;} html.dark .pill-blue{background:rgba(59,130,246,.15);color:#60a5fa;}
+.pill-amber{background:#fef3c7;color:#b45309;} html.dark .pill-amber{background:rgba(245,158,11,.15);color:#fbbf24;}
+.pill-red{background:#fee2e2;color:#b91c1c;} html.dark .pill-red{background:rgba(239,68,68,.15);color:#f87171;}
+.pill-gray{background:var(--surface-2);color:var(--text-2);}
+input,select,textarea{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:9px 12px;font-size:13.5px;color:var(--text);width:100%;font-family:inherit;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--emerald-500);box-shadow:0 0 0 3px rgba(16,185,129,.15);}
+table{width:100%;border-collapse:collapse;font-size:13.5px;}
+th{text-align:left;color:var(--text-3);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding:10px 14px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--surface);}
+td{padding:12px 14px;border-bottom:1px solid var(--border);}
+tr:last-child td{border-bottom:none}
+tr.row-hover:hover{background:var(--surface-2);}
+.skeleton{background:linear-gradient(90deg,var(--surface-2) 25%,var(--border) 50%,var(--surface-2) 75%);background-size:400% 100%;animation:sk 1.4s ease infinite;border-radius:8px;}
+@keyframes sk{0%{background-position:100% 0}100%{background-position:0 0}}
+.toast{background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-lg);border-radius:12px;padding:12px 16px;display:flex;gap:10px;align-items:flex-start;min-width:300px;animation:toastIn .25s ease;}
+@keyframes toastIn{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.fade-in{animation:fadeIn .35s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.modal-backdrop{background:rgba(8,15,12,.5);backdrop-filter:blur(3px);animation:fadeIn .2s ease}
+.sidebar-link{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:9px;color:var(--text-2);font-size:13.5px;font-weight:500;cursor:pointer;transition:all .15s ease;}
+.sidebar-link:hover{background:var(--surface-2);color:var(--text);}
+.sidebar-link.active{background:linear-gradient(135deg,var(--emerald-500),var(--emerald-600));color:#fff;box-shadow:0 2px 10px rgba(16,185,129,.3);}
+.progress-track{height:8px;border-radius:100px;background:var(--surface-2);overflow:hidden;}
+.progress-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--emerald-400),var(--emerald-600));transition:width .6s cubic-bezier(.22,1,.36,1);}
+.glass{background:rgba(255,255,255,.55);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.4);}
+html.dark .glass{background:rgba(17,26,23,.55);border:1px solid rgba(255,255,255,.06);}
+.tab-btn{padding:8px 14px;border-radius:9px;font-size:13px;font-weight:600;color:var(--text-2);cursor:pointer;}
+.tab-btn.active{background:var(--surface);color:var(--emerald-600);box-shadow:var(--shadow-sm);}
+.avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;color:#fff;flex-shrink:0;}
+::selection{background:var(--emerald-200)}
+.kbd{font-size:10.5px;padding:2px 6px;border-radius:5px;background:var(--surface-2);border:1px solid var(--border);color:var(--text-3);}
+.scale-hover{transition:transform .15s ease}
+.scale-hover:hover{transform:scale(1.03)}
+[data-lucide]{width:17px;height:17px}
+.badge-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;}
+</style>
+</head>
+<body class="fade-in">
+<div id="app"></div>
+<script>
+/* ============================================================
+   ECOSPHERE — ESG MANAGEMENT PLATFORM
+   Client-side demo build. All data is mocked & persisted to
+   localStorage, structured to mirror a normalized Postgres/
+   Prisma schema (Departments, EmissionFactors, CarbonTransactions,
+   CSRActivities, Participation, Challenges, Badges, Rewards,
+   Policies, Audits, ComplianceIssues, Notifications).
+   
+   AI Copilot uses Gemini API via a proxy server.
+   ============================================================ */
+
+// Configuration for the Gemini API proxy server
+const AI_CONFIG = {
+    // Change this to your proxy server URL
+    // If running locally with node server.js, use: http://localhost:3000/api/gemini
+    // If deployed to a cloud service, use the deployed URL
+    proxyUrl: 'http://localhost:3000/api/gemini',
+    
+    // Fallback mode: if true, uses mock responses when proxy is unavailable
+    fallbackToMock: true
+};
+
+const LS_KEY = 'ecosphere_v1';
+
+const ROLES = {
+  ADMIN:'Admin', MANAGER:'Manager', DEPT_HEAD:'Department Head', EMPLOYEE:'Employee'
+};
+
+function uid(prefix){ return prefix + '_' + Math.random().toString(36).slice(2,9); }
+
+function seedData(){
+  const departments = [
+    {id:'d1', name:'Operations', head:'Ritu Sharma', employees:42, color:'#10b981'},
+    {id:'d2', name:'Engineering', head:'Aman Verma', employees:58, color:'#3b82f6'},
+    {id:'d3', name:'Sales & Marketing', head:'Kavya Iyer', employees:31, color:'#f59e0b'},
+    {id:'d4', name:'Human Resources', head:'Devansh Rao', employees:14, color:'#8b5cf6'},
+    {id:'d5', name:'Finance', head:'Meera Nair', employees:19, color:'#ef4444'},
+  ];
+
+  const emissionFactors = [
+    {id:'ef1', category:'Electricity', unit:'kWh', factor:0.708, scope:'Scope 2'},
+    {id:'ef2', category:'Diesel Fuel', unit:'Litre', factor:2.68, scope:'Scope 1'},
+    {id:'ef3', category:'Air Travel', unit:'km', factor:0.158, scope:'Scope 3'},
+    {id:'ef4', category:'Road Freight', unit:'tonne-km', factor:0.107, scope:'Scope 3'},
+    {id:'ef5', category:'Natural Gas', unit:'m³', factor:2.02, scope:'Scope 1'},
+    {id:'ef6', category:'Paper Consumption', unit:'kg', factor:0.94, scope:'Scope 3'},
+  ];
+
+  const carbonTransactions = [];
+  const now = new Date();
+  for(let i=0;i<40;i++){
+    const dept = departments[i % departments.length];
+    const ef = emissionFactors[i % emissionFactors.length];
+    const qty = Math.round((Math.random()*400+20));
+    const d = new Date(now); d.setDate(d.getDate()-i*3);
+    carbonTransactions.push({
+      id:uid('ct'), departmentId:dept.id, factorId:ef.id,
+      quantity:qty, co2e: +(qty*ef.factor).toFixed(2),
+      date:d.toISOString().slice(0,10),
+      status: i%9===0? 'Flagged':'Verified'
+    });
+  }
+
+  const environmentalGoals = [
+    {id:'g1', title:'Reduce Scope 1+2 emissions 20%', target:20, progress:63, deadline:'2026-12-31'},
+    {id:'g2', title:'Achieve 40% renewable electricity', target:40, progress:71, deadline:'2027-03-31'},
+    {id:'g3', title:'Zero landfill waste at HQ', target:100, progress:38, deadline:'2026-09-30'},
+  ];
+
+  const csrActivities = [
+    {id:'c1', title:'River Cleanup Drive — Ganga Ghat', departmentId:'d1', date:'2026-06-14', volunteers:26, hours:104, status:'Completed', evidence:true},
+    {id:'c2', title:'Tree Plantation — 500 Saplings', departmentId:'d2', date:'2026-06-20', volunteers:40, hours:120, status:'Completed', evidence:true},
+    {id:'c3', title:'Blood Donation Camp', departmentId:'d4', date:'2026-07-02', volunteers:18, hours:36, status:'Approved', evidence:true},
+    {id:'c4', title:'Digital Literacy for Seniors', departmentId:'d3', date:'2026-07-10', volunteers:12, hours:48, status:'Pending Approval', evidence:false},
+    {id:'c5', title:'School Supplies Donation Drive', departmentId:'d5', date:'2026-05-28', volunteers:9, hours:18, status:'Completed', evidence:true},
+  ];
+
+  const diversityMetrics = {genderRatio:{male:56,female:41,other:3}, leadershipDiversity:34, payEquityIndex:0.97, disabilityInclusion:4.2};
+  const trainingCompletion = [
+    {name:'POSH & Ethics', completion:94}, {name:'Data Privacy', completion:88},
+    {name:'Anti-Corruption', completion:79}, {name:'ESG Fundamentals', completion:66},
+  ];
+
+  const employees = [
+    {id:'e1', name:'Siddharth Pal', role:ROLES.ADMIN, departmentId:'d2', xp:4200, level:9, avatar:'SP'},
+    {id:'e2', name:'Ritu Sharma', role:ROLES.DEPT_HEAD, departmentId:'d1', xp:3650, level:8, avatar:'RS'},
+    {id:'e3', name:'Aman Verma', role:ROLES.DEPT_HEAD, departmentId:'d2', xp:3980, level:8, avatar:'AV'},
+    {id:'e4', name:'Kavya Iyer', role:ROLES.MANAGER, departmentId:'d3', xp:2870, level:6, avatar:'KI'},
+    {id:'e5', name:'Devansh Rao', role:ROLES.MANAGER, departmentId:'d4', xp:2440, level:5, avatar:'DR'},
+    {id:'e6', name:'Meera Nair', role:ROLES.EMPLOYEE, departmentId:'d5', xp:1980, level:4, avatar:'MN'},
+    {id:'e7', name:'Ishaan Gupta', role:ROLES.EMPLOYEE, departmentId:'d2', xp:1720, level:4, avatar:'IG'},
+    {id:'e8', name:'Priya Menon', role:ROLES.EMPLOYEE, departmentId:'d1', xp:1540, level:3, avatar:'PM'},
+  ];
+
+  const challenges = [
+    {id:'ch1', title:'No-Car Week', category:'Environmental', xp:250, participants:64, status:'Active', endsIn:'4 days'},
+    {id:'ch2', title:'Volunteer 10 Hours', category:'Social', xp:300, participants:41, status:'Active', endsIn:'9 days'},
+    {id:'ch3', title:'Complete Ethics Training', category:'Governance', xp:150, participants:112, status:'Active', endsIn:'2 days'},
+    {id:'ch4', title:'Zero-Waste Lunch Challenge', category:'Environmental', xp:120, participants:38, status:'Ended', endsIn:'Ended'},
+  ];
+
+  const badges = [
+    {id:'b1', name:'Carbon Crusher', icon:'leaf', color:'#10b981', desc:'Reduced personal footprint by 15%'},
+    {id:'b2', name:'Volunteer Champion', icon:'heart-handshake', color:'#f59e0b', desc:'50+ volunteer hours logged'},
+    {id:'b3', name:'Policy Pro', icon:'shield-check', color:'#3b82f6', desc:'All policies acknowledged on time'},
+    {id:'b4', name:'Streak Master', icon:'flame', color:'#ef4444', desc:'30-day engagement streak'},
+  ];
+
+  const rewards = [
+    {id:'r1', title:'₹1000 Sustainability Voucher', cost:500, stock:12},
+    {id:'r2', title:'Extra Day Off', cost:1200, stock:5},
+    {id:'r3', title:'EcoSphere Reusable Kit', cost:250, stock:40},
+    {id:'r4', title:'Premium Parking Spot (1 month)', cost:800, stock:3},
+  ];
+
+  const policies = [
+    {id:'p1', title:'Code of Conduct v3.2', category:'Governance', acknowledged:186, total:210, dueDate:'2026-07-20'},
+    {id:'p2', title:'Anti-Bribery & Corruption Policy', category:'Governance', acknowledged:201, total:210, dueDate:'2026-06-30'},
+    {id:'p3', title:'Data Protection & Privacy Policy', category:'Compliance', acknowledged:159, total:210, dueDate:'2026-07-25'},
+    {id:'p4', title:'Environmental Health & Safety Policy', category:'Environmental', acknowledged:178, total:210, dueDate:'2026-08-01'},
+  ];
+
+  const audits = [
+    {id:'au1', title:'Q2 Internal ESG Audit', auditor:'Deloitte Advisory', date:'2026-06-30', result:'Passed', score:88},
+    {id:'au2', title:'ISO 14001 Surveillance Audit', auditor:'BSI Group', date:'2026-05-18', result:'Passed with Notes', score:81},
+    {id:'au3', title:'Supply Chain Ethics Review', auditor:'Internal Committee', date:'2026-07-05', result:'In Progress', score:null},
+  ];
+
+  const complianceIssues = [
+    {id:'ci1', title:'Overdue safety inspection — Plant 3', severity:'High', dueDate:'2026-07-15', status:'Open', departmentId:'d1'},
+    {id:'ci2', title:'Missing vendor ESG declaration', severity:'Medium', dueDate:'2026-07-22', status:'Open', departmentId:'d5'},
+    {id:'ci3', title:'Data retention policy gap', severity:'Low', dueDate:'2026-08-05', status:'In Review', departmentId:'d2'},
+    {id:'ci4', title:'Whistleblower case #221', severity:'High', dueDate:'2026-07-18', status:'Investigating', departmentId:'d3'},
+  ];
+
+  const notifications = [
+    {id:'n1', type:'badge', text:'You unlocked the "Carbon Crusher" badge', time:'2h ago', read:false},
+    {id:'n2', type:'policy', text:'Reminder: Data Protection Policy due in 3 days', time:'5h ago', read:false},
+    {id:'n3', type:'challenge', text:'Ritu Sharma completed "No-Car Week"', time:'1d ago', read:true},
+    {id:'n4', type:'csr', text:'Your CSR activity "River Cleanup" was approved', time:'2d ago', read:true},
+    {id:'n5', type:'compliance', text:'New high-severity compliance issue flagged', time:'3d ago', read:false},
+    {id:'n6', type:'goal', text:'Environmental goal "Renewable Electricity" hit 70%', time:'4d ago', read:true},
+  ];
+
+  return {departments, emissionFactors, carbonTransactions, environmentalGoals, csrActivities,
+    diversityMetrics, trainingCompletion, employees, challenges, badges, rewards, policies,
+    audits, complianceIssues, notifications};
+}
+
+let DATA = loadData();
+function loadData(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){}
+  return seedData();
+}
+function saveData(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(DATA)); }catch(e){} }
+
+const STATE = {
+  user: null,
+  view: 'dashboard',
+  dark: matchMedia('(prefers-color-scheme: dark)').matches,
+  sidebarOpen: true,
+  charts: {},
+};
+
+/* ============ COMPUTED ESG METRICS ============ */
+function deptById(id){ return DATA.departments.find(d=>d.id===id); }
+function efById(id){ return DATA.emissionFactors.find(e=>e.id===id); }
+
+function totalCO2e(){ return DATA.carbonTransactions.reduce((s,t)=>s+t.co2e,0); }
+function co2eByDept(){
+  const map = {};
+  DATA.departments.forEach(d=>map[d.id]=0);
+  DATA.carbonTransactions.forEach(t=>{ map[t.departmentId]=(map[t.departmentId]||0)+t.co2e; });
+  return map;
+}
+function co2eTrend(){
+  // group last 8 periods (roughly weekly buckets) chronologically
+  const sorted = [...DATA.carbonTransactions].sort((a,b)=>a.date.localeCompare(b.date));
+  const buckets = {};
+  sorted.forEach(t=>{
+    const key = t.date.slice(0,7); // month
+    buckets[key] = (buckets[key]||0) + t.co2e;
+  });
+  const keys = Object.keys(buckets).sort();
+  return {labels:keys, values:keys.map(k=>+buckets[k].toFixed(1))};
+}
+function socialScore(){
+  const csrCompleted = DATA.csrActivities.filter(c=>c.status==='Completed').length;
+  const totalVolHours = DATA.csrActivities.reduce((s,c)=>s+c.hours,0);
+  const avgTraining = DATA.trainingCompletion.reduce((s,t)=>s+t.completion,0)/DATA.trainingCompletion.length;
+  return Math.round((csrCompleted/DATA.csrActivities.length*40) + (Math.min(totalVolHours/500,1)*30) + (avgTraining/100*30));
+}
+function governanceScore(){
+  const ackRate = DATA.policies.reduce((s,p)=>s+(p.acknowledged/p.total),0)/DATA.policies.length;
+  const openIssues = DATA.complianceIssues.filter(c=>c.status!=='Resolved').length;
+  const auditAvg = DATA.audits.filter(a=>a.score).reduce((s,a)=>s+a.score,0)/(DATA.audits.filter(a=>a.score).length||1);
+  return Math.round((ackRate*40) + (Math.max(0,10-openIssues*1.5)) + (auditAvg/100*50));
+}
+function environmentalScore(){
+  const goalAvg = DATA.environmentalGoals.reduce((s,g)=>s+g.progress,0)/DATA.environmentalGoals.length;
+  const co2 = totalCO2e();
+  const co2Score = Math.max(0, 100 - co2/50); // lower emissions => higher score, heuristic
+  return Math.round(goalAvg*0.6 + co2Score*0.4);
+}
+function weightedESGScore(){
+  // standard-ish ESG weighting E:40% S:30% G:30%
+  const e = environmentalScore(), s = socialScore(), g = governanceScore();
+  return {overall: Math.round(e*0.4 + s*0.3 + g*0.3), e, s, g};
+}
+function deptRanking(){
+  const co2 = co2eByDept();
+  return [...DATA.departments].map(d=>{
+    const emp = DATA.employees.filter(e=>e.departmentId===d.id);
+    const xp = emp.reduce((s,e)=>s+e.xp,0);
+    return {...d, co2:+co2[d.id].toFixed(1), xp};
+  }).sort((a,b)=> a.co2 - b.co2);
+}
+function worstDept(){
+  const r = deptRanking();
+  return r[r.length-1];
+}
+function bestDept(){ return deptRanking()[0]; }
+
+function fmt(n){ return n.toLocaleString('en-IN', {maximumFractionDigits:1}); }
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ============ TOASTS ============ */
+function toast(msg, type='success', icon='check-circle'){
+  const holder = document.getElementById('toast-holder');
+  if(!holder) return;
+  const el = document.createElement('div');
+  el.className='toast';
+  const colors = {success:'var(--emerald-500)', info:'var(--blue-500)', warn:'var(--amber-500)', error:'var(--red-500)'};
+  el.innerHTML = `<i data-lucide="${icon}" style="color:${colors[type]};flex-shrink:0;margin-top:1px"></i><div style="font-size:13.5px;font-weight:500">${esc(msg)}</div>`;
+  holder.appendChild(el);
+  lucide.createIcons();
+  setTimeout(()=>{ el.style.transition='all .3s ease'; el.style.opacity='0'; el.style.transform='translateY(-8px)'; setTimeout(()=>el.remove(),300); }, 3200);
+}
+
+/* ============ ROUTER ============ */
+const NAV = [
+  {section:'', items:[{id:'dashboard', label:'Dashboard', icon:'layout-dashboard'}]},
+  {section:'Environmental', items:[
+    {id:'env-transactions', label:'Carbon Transactions', icon:'flame'},
+    {id:'env-factors', label:'Emission Factors', icon:'sliders-horizontal'},
+    {id:'env-goals', label:'Environmental Goals', icon:'target'},
+  ]},
+  {section:'Social', items:[
+    {id:'social-csr', label:'CSR Activities', icon:'hand-heart'},
+    {id:'social-participation', label:'Participation & Diversity', icon:'users'},
+    {id:'social-challenges', label:'Challenges', icon:'swords'},
+  ]},
+  {section:'Governance', items:[
+    {id:'gov-policies', label:'Policies', icon:'file-check-2'},
+    {id:'gov-audits', label:'Audits', icon:'clipboard-check'},
+    {id:'gov-compliance', label:'Compliance', icon:'shield-alert'},
+  ]},
+  {section:'Gamification', items:[
+    {id:'game-leaderboard', label:'Leaderboards', icon:'trophy'},
+    {id:'game-rewards', label:'Rewards', icon:'gift'},
+    {id:'game-badges', label:'Badges', icon:'award'},
+  ]},
+  {section:'', items:[
+    {id:'reports', label:'Reports', icon:'file-bar-chart'},
+    {id:'copilot', label:'AI ESG Copilot', icon:'sparkles'},
+    {id:'admin', label:'Administration', icon:'settings-2'},
+  ]},
+];
+
+function navigate(view){
+  STATE.view = view;
+  render();
+  const main = document.getElementById('main-scroll');
+  if(main) main.scrollTop = 0;
+}
+
+/* ============ ROOT RENDER ============ */
+function render(){
+  document.documentElement.classList.toggle('dark', STATE.dark);
+  const app = document.getElementById('app');
+  if(!STATE.user){ app.innerHTML = renderLogin(); afterRenderLogin(); return; }
+  app.innerHTML = renderShell();
+  lucide.createIcons();
+  afterRenderShell();
+}
+
+function renderLogin(){
+  return `
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(1200px 600px at 20% -10%, rgba(16,185,129,.16), transparent), radial-gradient(900px 500px at 100% 100%, rgba(59,130,246,.12), transparent), var(--bg);">
+    <div class="card fade-in" style="width:100%;max-width:420px;padding:38px;position:relative;z-index:2;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:26px;">
+        <div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--emerald-400),var(--emerald-700));display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(16,185,129,.4)">
+          <i data-lucide="leaf" style="color:#fff;width:22px;height:22px"></i>
+        </div>
+        <div>
+          <div class="font-display" style="font-weight:800;font-size:19px;line-height:1.1">EcoSphere</div>
+          <div style="font-size:11.5px;color:var(--text-3);font-weight:600;letter-spacing:.3px">ENTERPRISE ESG PLATFORM</div>
+        </div>
+      </div>
+      <h1 style="font-size:21px;font-weight:700;margin:0 0 4px;">Welcome back</h1>
+      <p style="color:var(--text-2);font-size:13.5px;margin:0 0 22px;">Sign in to your ESG workspace</p>
+
+      <label style="font-size:12.5px;font-weight:600;color:var(--text-2)">Email</label>
+      <input id="login-email" style="margin:6px 0 14px" placeholder="you@company.com" value="siddharth@ecosphere.io"/>
+      <label style="font-size:12.5px;font-weight:600;color:var(--text-2)">Password</label>
+      <input id="login-pass" type="password" style="margin:6px 0 8px" placeholder="••••••••" value="••••••••"/>
+      <div style="text-align:right;margin-bottom:16px;"><a href="#" style="font-size:12px;color:var(--emerald-600);font-weight:600" onclick="toast('Password reset link sent','info','mail');return false;">Forgot password?</a></div>
+
+      <label style="font-size:12.5px;font-weight:600;color:var(--text-2)">Sign in as</label>
+      <select id="login-role" style="margin:6px 0 18px">
+        ${Object.values(ROLES).map(r=>`<option ${r==='Admin'?'selected':''}>${r}</option>`).join('')}
+      </select>
+
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:11px" onclick="doLogin()">
+        <i data-lucide="log-in"></i> Sign In
+      </button>
+      <div style="text-align:center;margin-top:16px;font-size:12px;color:var(--text-3)">
+        Role-based access · Admin, Manager, Department Head, Employee
+      </div>
+    </div>
+  </div>`;
+}
+function afterRenderLogin(){ lucide.createIcons(); }
+function doLogin(){
+  const role = document.getElementById('login-role').value;
+  const nameMap = {Admin:'Siddharth Pal', Manager:'Kavya Iyer', 'Department Head':'Ritu Sharma', Employee:'Priya Menon'};
+  STATE.user = {name:nameMap[role], role, avatar: nameMap[role].split(' ').map(s=>s[0]).join('')};
+  render();
+  toast(`Welcome back, ${STATE.user.name.split(' ')[0]}`, 'success', 'party-popper');
+}
+function logout(){ STATE.user=null; render(); }
+
+/* ============ APP SHELL ============ */
+function renderShell(){
+  const unread = DATA.notifications.filter(n=>!n.read).length;
+  return `
+  <div style="display:flex;min-height:100vh;">
+    <aside id="sidebar" style="width:${STATE.sidebarOpen?'250px':'76px'};flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);transition:width .2s ease;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:hidden;">
+      <div style="padding:18px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);">
+        <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--emerald-400),var(--emerald-700));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 10px rgba(16,185,129,.35)">
+          <i data-lucide="leaf" style="color:#fff;width:18px;height:18px"></i>
+        </div>
+        ${STATE.sidebarOpen? `<div class="font-display" style="font-weight:800;font-size:16.5px;white-space:nowrap">EcoSphere</div>`:''}
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:14px 10px;">
+        ${NAV.map(sec=>`
+          ${sec.section && STATE.sidebarOpen? `<div style="font-size:10.5px;font-weight:700;color:var(--text-3);letter-spacing:.6px;text-transform:uppercase;margin:14px 10px 6px;">${sec.section}</div>`:'<div style="height:8px"></div>'}
+          ${sec.items.map(it=>`
+            <div class="sidebar-link ${STATE.view===it.id?'active':''}" onclick="navigate('${it.id}')" title="${it.label}">
+              <i data-lucide="${it.icon}" style="flex-shrink:0"></i>
+              ${STATE.sidebarOpen? `<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${it.label}</span>`:''}
+            </div>`).join('')}
+        `).join('')}
+      </div>
+      <div style="padding:12px;border-top:1px solid var(--border);">
+        <div class="sidebar-link" onclick="STATE.sidebarOpen=!STATE.sidebarOpen;render();">
+          <i data-lucide="${STATE.sidebarOpen?'panel-left-close':'panel-left-open'}"></i>
+          ${STATE.sidebarOpen?'<span>Collapse</span>':''}
+        </div>
+      </div>
+    </aside>
+
+    <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+      <header class="glass" style="position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px 22px;border-bottom:1px solid var(--border);">
+        <div style="position:relative;flex:1;max-width:440px;">
+          <i data-lucide="search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-3)"></i>
+          <input id="global-search" oninput="handleGlobalSearch(this.value)" placeholder="Search departments, employees, policies, challenges…" style="padding-left:36px;">
+          <span class="kbd" style="position:absolute;right:10px;top:50%;transform:translateY(-50%)">⌘K</span>
+          <div id="search-results" style="display:none;position:absolute;top:44px;left:0;right:0;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-lg);max-height:340px;overflow:auto;z-index:30;"></div>
+        </div>
+        <div style="flex:1"></div>
+        <button class="btn btn-ghost" onclick="STATE.dark=!STATE.dark;render();" title="Toggle theme">
+          <i data-lucide="${STATE.dark?'sun':'moon'}"></i>
+        </button>
+        <div style="position:relative;">
+          <button class="btn btn-ghost" onclick="toggleNotifPanel()" title="Notifications">
+            <i data-lucide="bell"></i>
+          </button>
+          ${unread>0?`<span style="position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--red-500);border:2px solid var(--surface)"></span>`:''}
+          <div id="notif-panel" style="display:none;position:absolute;right:0;top:44px;width:340px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-lg);z-index:30;overflow:hidden;">
+            <div style="padding:14px 16px;border-bottom:1px solid var(--border);font-weight:700;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;">
+              Notifications <a href="#" style="font-size:11.5px;color:var(--emerald-600);font-weight:600" onclick="markAllRead();return false;">Mark all read</a>
+            </div>
+            <div style="max-height:360px;overflow-y:auto;">
+              ${DATA.notifications.map(n=>`
+                <div style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;gap:10px;${n.read?'':'background:var(--emerald-50)'}">
+                  <i data-lucide="${notifIcon(n.type)}" style="color:var(--emerald-600);flex-shrink:0;margin-top:2px;width:16px;height:16px"></i>
+                  <div><div style="font-size:12.5px;font-weight:500">${esc(n.text)}</div><div style="font-size:11px;color:var(--text-3);margin-top:2px">${n.time}</div></div>
+                </div>`).join('')}
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-outline" onclick="navigate('copilot')"><i data-lucide="sparkles"></i> ${STATE.sidebarOpen?'Ask Copilot':''}</button>
+        <div style="display:flex;align-items:center;gap:9px;padding-left:8px;border-left:1px solid var(--border);cursor:pointer;" onclick="navigate('admin')">
+          <div class="avatar" style="background:linear-gradient(135deg,var(--emerald-500),var(--blue-500))">${STATE.user.avatar}</div>
+          <div style="line-height:1.15">
+            <div style="font-size:13px;font-weight:700">${esc(STATE.user.name)}</div>
+            <div style="font-size:11px;color:var(--text-3)">${STATE.user.role}</div>
+          </div>
+        </div>
+        <button class="btn btn-ghost" onclick="logout()" title="Log out"><i data-lucide="log-out"></i></button>
+      </header>
+
+      <main id="main-scroll" style="flex:1;overflow-y:auto;padding:26px 28px 60px;">
+        ${renderView(STATE.view)}
+      </main>
+    </div>
+  </div>
+  <div id="toast-holder" style="position:fixed;top:18px;right:18px;z-index:100;display:flex;flex-direction:column;gap:10px;"></div>
+  <div id="modal-root"></div>
+  `;
+}
+function notifIcon(t){ return {badge:'award',policy:'file-check-2',challenge:'swords',csr:'hand-heart',compliance:'shield-alert',goal:'target'}[t]||'bell'; }
+function toggleNotifPanel(){ const p=document.getElementById('notif-panel'); p.style.display = p.style.display==='none'?'block':'none'; }
+function markAllRead(){ DATA.notifications.forEach(n=>n.read=true); saveData(); render(); toast('All notifications marked as read','info','check-check'); }
+function handleGlobalSearch(q){
+  const box = document.getElementById('search-results');
+  if(!q || q.length<2){ box.style.display='none'; return; }
+  const results = [];
+  DATA.departments.forEach(d=>{ if(d.name.toLowerCase().includes(q.toLowerCase())) results.push({label:d.name, sub:'Department', view:'admin', icon:'building-2'}); });
+  DATA.employees.forEach(e=>{ if(e.name.toLowerCase().includes(q.toLowerCase())) results.push({label:e.name, sub:e.role, view:'game-leaderboard', icon:'user'}); });
+  DATA.policies.forEach(p=>{ if(p.title.toLowerCase().includes(q.toLowerCase())) results.push({label:p.title, sub:'Policy', view:'gov-policies', icon:'file-check-2'}); });
+  DATA.challenges.forEach(c=>{ if(c.title.toLowerCase().includes(q.toLowerCase())) results.push({label:c.title, sub:'Challenge', view:'social-challenges', icon:'swords'}); });
+  if(!results.length){ box.innerHTML = `<div style="padding:16px;font-size:13px;color:var(--text-3)">No results for "${esc(q)}"</div>`; box.style.display='block'; return; }
+  box.innerHTML = results.slice(0,8).map(r=>`
+    <div style="padding:11px 16px;display:flex;gap:10px;align-items:center;cursor:pointer;" class="row-hover" onmouseover="this.style.background='var(--surface-2)'" onmouseout="this.style.background=''" onclick="navigate('${r.view}');document.getElementById('search-results').style.display='none';">
+      <i data-lucide="${r.icon}" style="color:var(--text-3);width:15px;height:15px"></i>
+      <div><div style="font-size:13px;font-weight:600">${esc(r.label)}</div><div style="font-size:11px;color:var(--text-3)">${r.sub}</div></div>
+    </div>`).join('');
+  box.style.display='block'; lucide.createIcons();
+}
+document.addEventListener('click', e=>{
+  if(!e.target.closest('#global-search') && !e.target.closest('#search-results')){ const b=document.getElementById('search-results'); if(b) b.style.display='none'; }
+  if(!e.target.closest('#notif-panel') && !e.target.closest('[title="Notifications"]')){ const p=document.getElementById('notif-panel'); if(p) p.style.display='none'; }
+});
+document.addEventListener('keydown', e=>{
+  if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); const el=document.getElementById('global-search'); if(el) el.focus(); }
+});
+
+/* ============ VIEW ROUTER ============ */
+function renderView(view){
+  switch(view){
+    case 'dashboard': return viewDashboard();
+    case 'env-transactions': return viewEnvTransactions();
+    case 'env-factors': return viewEnvFactors();
+    case 'env-goals': return viewEnvGoals();
+    case 'social-csr': return viewSocialCSR();
+    case 'social-participation': return viewSocialParticipation();
+    case 'social-challenges': return viewChallenges();
+    case 'gov-policies': return viewPolicies();
+    case 'gov-audits': return viewAudits();
+    case 'gov-compliance': return viewCompliance();
+    case 'game-leaderboard': return viewLeaderboard();
+    case 'game-rewards': return viewRewards();
+    case 'game-badges': return viewBadges();
+    case 'reports': return viewReports();
+    case 'copilot': return viewCopilot();
+    case 'admin': return viewAdmin();
+    default: return `<div>Not found</div>`;
+  }
+}
+
+function pageHeader(title, sub, actions=''){
+  return `<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px;flex-wrap:wrap;gap:12px;">
+    <div><h1 style="font-size:24px;font-weight:800;margin:0 0 4px;">${title}</h1><p style="color:var(--text-2);font-size:13.5px;margin:0">${sub}</p></div>
+    <div style="display:flex;gap:10px;">${actions}</div>
+  </div>`;
+}
+
+function kpiCard(label, value, sub, icon, color, trend){
+  return `<div class="card card-hover fade-in" style="padding:20px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div style="font-size:12px;font-weight:600;color:var(--text-2);text-transform:uppercase;letter-spacing:.4px">${label}</div>
+      <div style="width:34px;height:34px;border-radius:10px;background:${color}18;display:flex;align-items:center;justify-content:center;"><i data-lucide="${icon}" style="color:${color};width:17px;height:17px"></i></div>
+    </div>
+    <div class="font-display" style="font-size:28px;font-weight:800;margin-top:10px;" data-counter="${value}">0</div>
+    <div style="font-size:12px;color:var(--text-3);margin-top:4px;display:flex;align-items:center;gap:4px;">${trend?`<i data-lucide="${trend>=0?'trending-up':'trending-down'}" style="width:13px;height:13px;color:${trend>=0?'var(--emerald-500)':'var(--red-500)'}"></i>`:''}${sub}</div>
+  </div>`;
+}
+
+function animateCounters(){
+  document.querySelectorAll('[data-counter]').forEach(el=>{
+    const target = parseFloat(el.getAttribute('data-counter'));
+    if(isNaN(target)) return;
+    let cur = 0; const isInt = Number.isInteger(target);
+    const step = target/30;
+    const iv = setInterval(()=>{
+      cur += step;
+      if(cur>=target){ cur=target; clearInterval(iv); }
+      el.textContent = isInt? Math.round(cur).toLocaleString('en-IN') : cur.toFixed(1);
+    }, 16);
+  });
+}
+
+function viewDashboard(){
+  const esg = weightedESGScore();
+  const co2 = totalCO2e();
+  const ranking = deptRanking();
+  const worst = worstDept(), best = bestDept();
+  const totalEmployees = DATA.departments.reduce((s,d)=>s+d.employees,0);
+  const openIssues = DATA.complianceIssues.filter(c=>c.status!=='Resolved').length;
+  const ackAvg = Math.round(DATA.policies.reduce((s,p)=>s+p.acknowledged/p.total,0)/DATA.policies.length*100);
+
+  return `
+  ${pageHeader('Dashboard', `Welcome back, ${STATE.user.name.split(' ')[0]} — here's your organization's ESG performance.`,
+    `<button class="btn btn-outline" onclick="navigate('reports')"><i data-lucide="download"></i> Export Report</button>
+     <button class="btn btn-primary" onclick="navigate('env-transactions')"><i data-lucide="plus"></i> Log Transaction</button>`)}
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:20px;">
+    ${kpiCard('Weighted ESG Score', esg.overall, 'out of 100', 'gauge-circle', 'var(--emerald-500)', 3.2)}
+    ${kpiCard('Total Carbon (tCO₂e)', +(co2/1000).toFixed(2), 'across all scopes', 'flame', 'var(--red-500)', -4.1)}
+    ${kpiCard('Employees', totalEmployees, `across ${DATA.departments.length} departments`, 'users', 'var(--blue-500)')}
+    ${kpiCard('Active Challenges', DATA.challenges.filter(c=>c.status==='Active').length, `${DATA.challenges.reduce((s,c)=>s+c.participants,0)} participants`, 'swords', 'var(--amber-500)')}
+    ${kpiCard('Compliance Issues', openIssues, 'currently open', 'shield-alert', 'var(--red-500)', -1.5)}
+    ${kpiCard('Policy Acknowledgement', ackAvg, '% average across policies', 'file-check-2', 'var(--emerald-500)', 2.0)}
+  </div>
+
+  <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px;" class="dash-grid">
+    <div class="card fade-in" style="padding:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <div style="font-weight:700;font-size:14.5px;">Carbon Emissions Trend</div>
+        <span class="pill pill-red">Scope 1+2+3</span>
+      </div>
+      <canvas id="chart-carbon-trend" height="90"></canvas>
+    </div>
+    <div class="card fade-in" style="padding:20px;">
+      <div style="font-weight:700;font-size:14.5px;margin-bottom:14px;">ESG Score Breakdown</div>
+      <canvas id="chart-esg-breakdown" height="140"></canvas>
+      <div style="display:flex;justify-content:space-around;margin-top:12px;font-size:11.5px;">
+        <div style="text-align:center"><div style="font-weight:800;color:var(--emerald-600)">${esg.e}</div><div style="color:var(--text-3)">Env</div></div>
+        <div style="text-align:center"><div style="font-weight:800;color:var(--blue-600,#2563eb)">${esg.s}</div><div style="color:var(--text-3)">Social</div></div>
+        <div style="text-align:center"><div style="font-weight:800;color:var(--amber-500)">${esg.g}</div><div style="color:var(--text-3)">Gov</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;" class="dash-grid3">
+    <div class="card fade-in" style="padding:20px;">
+      <div style="font-weight:700;font-size:14.5px;margin-bottom:14px;">Department Carbon Ranking</div>
+      ${ranking.map((d,i)=>`
+        <div style="display:flex;align-items:center;gap:10px;padding:8px 0;${i<ranking.length-1?'border-bottom:1px solid var(--border)':''}">
+          <div style="width:22px;height:22px;border-radius:6px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--text-2)">${i+1}</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${d.name}</div>
+            <div class="progress-track" style="margin-top:4px;"><div class="progress-fill" style="width:${Math.min(100,d.co2/ (ranking[ranking.length-1].co2||1) *60)}%;background:${i===0?'linear-gradient(90deg,var(--emerald-400),var(--emerald-600))':'linear-gradient(90deg,#f59e0b,#ef4444)'}"></div></div>
+          </div>
+          <div style="font-size:12px;font-weight:700;color:var(--text-2)">${d.co2}t</div>
+        </div>`).join('')}
+    </div>
+
+    <div class="card fade-in" style="padding:20px;">
+      <div style="font-weight:700;font-size:14.5px;margin-bottom:14px;">CSR Activity Trend</div>
+      <canvas id="chart-csr" height="150"></canvas>
+    </div>
+
+    <div class="card fade-in" style="padding:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <div style="font-weight:700;font-size:14.5px;">Employee Leaderboard</div>
+        <a href="#" style="font-size:11.5px;color:var(--emerald-600);font-weight:600" onclick="navigate('game-leaderboard');return false;">View all</a>
+      </div>
+      ${[...DATA.employees].sort((a,b)=>b.xp-a.xp).slice(0,5).map((e,i)=>`
+        <div style="display:flex;align-items:center;gap:10px;padding:7px 0;">
+          <div style="font-size:12px;font-weight:800;color:${i===0?'var(--amber-500)':'var(--text-3)'};width:16px;">${i+1}</div>
+          <div class="avatar" style="width:28px;height:28px;font-size:10.5px;background:linear-gradient(135deg,var(--emerald-500),var(--blue-500))">${e.avatar}</div>
+          <div style="flex:1;min-width:0;"><div style="font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${e.name}</div></div>
+          <div class="pill pill-green">${e.xp} XP</div>
+        </div>`).join('')}
+    </div>
+  </div>
+
+  <div class="card fade-in" style="padding:20px;margin-top:16px;">
+    <div style="font-weight:700;font-size:14.5px;margin-bottom:14px;">Recent Activity</div>
+    <div style="display:flex;flex-direction:column;gap:2px;">
+      ${recentActivity().map(a=>`
+        <div style="display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--border);">
+          <div style="width:30px;height:30px;border-radius:9px;background:${a.color}18;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i data-lucide="${a.icon}" style="color:${a.color};width:15px;height:15px"></i></div>
+          <div style="flex:1"><div style="font-size:13px;font-weight:500">${a.text}</div><div style="font-size:11.5px;color:var(--text-3);margin-top:2px">${a.time}</div></div>
+        </div>`).join('')}
+    </div>
+  </div>
+  <style>@media(max-width:1000px){.dash-grid{grid-template-columns:1fr!important}.dash-grid3{grid-template-columns:1fr!important}}</style>
+  `;
+}
+
+function recentActivity(){
+  return [
+    {icon:'flame', color:'#ef4444', text:`Engineering logged ${DATA.carbonTransactions[0]?.co2e||0} kg CO₂e from Electricity usage`, time:'12 min ago'},
+    {icon:'hand-heart', color:'#f59e0b', text:'Blood Donation Camp approved for Human Resources', time:'1h ago'},
+    {icon:'award', color:'#10b981', text:'Ritu Sharma unlocked "Carbon Crusher" badge', time:'3h ago'},
+    {icon:'file-check-2', color:'#3b82f6', text:'12 employees acknowledged the Anti-Bribery Policy', time:'6h ago'},
+    {icon:'shield-alert', color:'#ef4444', text:'New compliance issue flagged — Overdue safety inspection', time:'1d ago'},
+  ];
+}
+
+/* ============ ENVIRONMENTAL ============ */
+function viewEnvTransactions(){
+  const rows = [...DATA.carbonTransactions].sort((a,b)=>b.date.localeCompare(a.date));
+  return `
+  ${pageHeader('Carbon Transactions', 'Auto-calculated CO₂e from logged activity data across all departments.',
+    `<button class="btn btn-primary" onclick="openTxnModal()"><i data-lucide="plus"></i> Log Transaction</button>`)}
+  <div class="card" style="overflow:hidden;">
+    <div style="max-height:600px;overflow:auto;">
+    <table>
+      <thead><tr><th>Date</th><th>Department</th><th>Category</th><th>Quantity</th><th>Emission Factor</th><th>CO₂e (kg)</th><th>Status</th></tr></thead>
+      <tbody>
+        ${rows.map(t=>{
+          const d = deptById(t.departmentId), ef = efById(t.factorId);
+          return `<tr class="row-hover">
+            <td>${t.date}</td>
+            <td><span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:${d.color}"></span>${d.name}</span></td>
+            <td>${ef.category} <span style="color:var(--text-3)">(${ef.scope})</span></td>
+            <td>${t.quantity} ${ef.unit}</td>
+            <td>${ef.factor} kg/${ef.unit}</td>
+            <td style="font-weight:700">${fmt(t.co2e)}</td>
+            <td><span class="pill ${t.status==='Verified'?'pill-green':'pill-amber'}">${t.status}</span></td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+    </div>
+  </div>`;
+}
+function openTxnModal(){
+  showModal(`
+    <h3 style="margin:0 0 16px;font-size:17px;font-weight:700;">Log Carbon Transaction</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div><label style="font-size:12px;font-weight:600;color:var(--text-2)">Department</label>
+        <select id="tx-dept">${DATA.departments.map(d=>`<option value="${d.id}">${d.name}</option>`).join('')}</select></div>
+      <div><label style="font-size:12px;font-weight:600;color:var(--text-2)">Emission Factor / Category</label>
+        <select id="tx-ef">${DATA.emissionFactors.map(e=>`<option value="${e.id}">${e.category} (${e.unit}, ${e.scope})</option>`).join('')}</select></div>
+      <div><label style="font-size:12px;font-weight:600;color:var(--text-2)">Quantity</label>
+        <input id="tx-qty" type="number" placeholder="e.g. 120"/></div>
+      <div><label style="font-size:12px;font-weight:600;color:var(--text-2)">Date</label>
+        <input id="tx-date" type="date" value="${new Date().toISOString().slice(0,10)}"/></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:22px;justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="submitTxn()"><i data-lucide="check"></i> Save & Calculate</button>
+    </div>
+  `);
+}
+function submitTxn(){
+  const deptId = document.getElementById('tx-dept').value;
+  const efId = document.getElementById('tx-ef').value;
+  const qty = parseFloat(document.getElementById('tx-qty').value);
+  const date = document.getElementById('tx-date').value;
+  if(!qty || qty<=0){ toast('Please enter a valid quantity','error','alert-circle'); return; }
+  const ef = efById(efId);
+  const co2e = +(qty*ef.factor).toFixed(2);
+  DATA.carbonTransactions.push({id:uid('ct'), departmentId:deptId, factorId:efId, quantity:qty, co2e, date, status:'Verified'});
+  saveData(); closeModal();
+  toast(`Transaction logged: ${co2e} kg CO₂e auto-calculated`, 'success', 'calculator');
+  navigate('env-transactions');
+}
+
+function viewEnvFactors(){
+  return `
+  ${pageHeader('Emission Factors', 'Reference factors used to auto-calculate CO₂e from raw activity data.',
+    `<button class="btn btn-primary" onclick="toast('Emission factor library is managed centrally by Admins','info','info')"><i data-lucide="plus"></i> Add Factor</button>`)}
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
+    ${DATA.emissionFactors.map(ef=>`
+      <div class="card card-hover" style="padding:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div style="font-weight:700;font-size:14.5px;">${ef.category}</div>
+          <span class="pill ${ef.scope==='Scope 1'?'pill-red':ef.scope==='Scope 2'?'pill-amber':'pill-blue'}">${ef.scope}</span>
+        </div>
+        <div class="font-display" style="font-size:24px;font-weight:800;margin-top:10px;">${ef.factor}<span style="font-size:13px;color:var(--text-3);font-weight:500"> kg CO₂e / ${ef.unit}</span></div>
+      </div>`).join('')}
+  </div>`;
+}
+
+function viewEnvGoals(){
+  return `
+  ${pageHeader('Environmental Goals', "Track progress against your organization's environmental targets.",
+    `<button class="btn btn-primary" onclick="toast('Goal creation requires Admin/Manager role','info','lock')"><i data-lucide="plus"></i> New Goal</button>`)}
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
+    ${DATA.environmentalGoals.map(g=>`
+      <div class="card card-hover" style="padding:20px;">
+        <div style="display:flex;justify-content:space-between;">
+          <div style="font-weight:700;font-size:14.5px;max-width:75%;">${g.title}</div>
+          <span class="pill ${g.progress>=70?'pill-green':g.progress>=40?'pill-amber':'pill-red'}">${g.progress}%</span>
+        </div>
+        <div class="progress-track" style="margin-top:14px;"><div class="progress-fill" style="width:${g.progress}%"></div></div>
+        <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:11.5px;color:var(--text-3);">
+          <span>Target: ${g.target}%</span><span>Due ${g.deadline}</span>
+        </div>
+      </div>`).join('')}
+  </div>`;
+}
+
+/* ============ MODAL HELPERS ============ */
+function showModal(html){
+  document.getElementById('modal-root').innerHTML = `
+    <div class="modal-backdrop" style="position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;" onclick="if(event.target===this)closeModal()">
+      <div class="card fade-in" style="width:100%;max-width:440px;padding:26px;max-height:86vh;overflow-y:auto;">${html}</div>
+    </div>`;
+  lucide.createIcons();
+}
+function closeModal(){ document.getElementById('modal-root').innerHTML=''; }
+
+/* ============ SOCIAL ============ */
+function viewSocialCSR(){
+  return `
+  ${pageHeader('CSR Activities', 'Corporate social responsibility activities across departments.',
+    `<button class="btn btn-primary" onclick="openCSRModal()"><i data-lucide="plus"></i> Log Activity</button>`)}
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
+    ${DATA.csrActivities.map(c=>{
+      const d = deptById(c.departmentId);
+      const statusPill = c.status==='Completed'?'pill-green':c.status==='Approved'?'pill-blue':'pill-amber';
+      return `<div class="card card-hover" style="padding:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div style="font-weight:700;font-size:14px;max-width:75%;">${c.title}</div>
+          <span class="pill ${statusPill}">${c.status}</span>
+        </div>
+        <div style="font-size:12px;color:var(--text-2);margin-top:8px;display:flex;align-items:center;gap:6px;"><span style="width:7px;height:7px;border-radius:50%;background:${d.color}"></span>${d.name} · ${c.date}</div>
+        <div style="display:flex;gap:18px;margin-top:12px;">
+          <div><div style="font-size:17px;font-weight:800">${c.volunteers}</div><div style="font-size:10.5px;color:var(--text-3)">Volunteers</div></div>
+          <div><div style="font-size:17px;font-weight:800">${c.hours}</div><div style="font-size:10.5px;color:var(--text-3)">Hours</div></div>
+          <div style="flex:1;text-align:right;"><span class="pill ${c.evidence?'pill-green':'pill-gray'}"><i data-lucide="${c.evidence?'paperclip':'circle-slash'}" style="width:11px;height:11px"></i> ${c.evidence?'Evidence':'No evidence'}</span></div>
+        </div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+function openCSRModal(){
+  showModal(`
+    <h3 style="margin:0 0 16px;font-size:17px;font-weight:700;">Log CSR Activity</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div><label style="font-size:12px;font-weight:600;color:var(--text-2)">Title</label><input id="csr-title" placeholder="e.g. Coastal Cleanup Drive"/></div>
+      <div><label style="font-size:12px;font-weight:600;color:var(--text-2)">Department</label><select id="csr-dept">${DATA.departments.map(d=>`<option value="${d.id}">${d.name}</option>`).join('')}</select></div>
+      <div style="display:flex;gap:10px;">
+        <div style="flex:1"><label style="font-size:12px;font-weight:600;color:var(--text-2)">Volunteers</label><input id="csr-vol" type="number" placeholder="0"/></div>
+        <div style="flex:1"><label style="font-size:12px;font-weight:600;color:var(--text-2)">Hours</label><input id="csr-hours" type="number" placeholder="0"/></div>
+      </div>
+      <div><label style="font-size:12px;font-weight:600;color:var(--text-2)">Evidence Upload</label>
+        <div style="border:1.5px dashed var(--border);border-radius:10px;padding:16px;text-align:center;color:var(--text-3);font-size:12.5px;cursor:pointer;" onclick="toast('Evidence attached (demo)','info','paperclip')"><i data-lucide="upload-cloud" style="margin-bottom:4px"></i><br/>Click to upload photos/documents</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:22px;justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="submitCSR()"><i data-lucide="check"></i> Submit for Approval</button>
+    </div>
+  `);
+}
+function submitCSR(){
+  const title = document.getElementById('csr-title').value.trim();
+  const deptId = document.getElementById('csr-dept').value;
+  const vol = parseInt(document.getElementById('csr-vol').value)||0;
+  const hours = parseInt(document.getElementById('csr-hours').value)||0;
+  if(!title){ toast('Please enter an activity title','error','alert-circle'); return; }
+  DATA.csrActivities.unshift({id:uid('csr'), title, departmentId:deptId, date:new Date().toISOString().slice(0,10), volunteers:vol, hours, status:'Pending Approval', evidence:true});
+  saveData(); closeModal(); toast('CSR activity submitted for approval','success','hand-heart');
+  navigate('social-csr');
+}
+
+function viewSocialParticipation(){
+  const dm = DATA.diversityMetrics;
+  return `
+  ${pageHeader('Participation & Diversity', 'Workforce diversity metrics and training completion rates.')}
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;" class="dash-grid">
+    <div class="card" style="padding:20px;">
+      <div style="font-weight:700;font-size:14.5px;margin-bottom:14px;">Gender Distribution</div>
+      <canvas id="chart-gender" height="160"></canvas>
+    </div>
+    <div class="card" style="padding:20px;">
+      <div style="font-weight:700;font-size:14.5px;margin-bottom:14px;">Training Completion by Program</div>
+      ${DATA.trainingCompletion.map(t=>`
+        <div style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;"><span style="font-weight:600">${t.name}</span><span style="color:var(--text-2);font-weight:700">${t.completion}%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:${t.completion}%"></div></div>
+        </div>`).join('')}
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:16px;">
+    ${kpiCard('Leadership Diversity', dm.leadershipDiversity, '% of leadership roles', 'users-round', 'var(--blue-500)')}
+    ${kpiCard('Pay Equity Index', dm.payEquityIndex, 'ratio (1.0 = parity)', 'scale', 'var(--emerald-500)')}
+    ${kpiCard('Disability Inclusion', dm.disabilityInclusion, '% of workforce', 'accessibility', 'var(--amber-500)')}
+    ${kpiCard('Total Volunteer Hours', DATA.csrActivities.reduce((s,c)=>s+c.hours,0), 'logged this year', 'hand-heart', 'var(--emerald-500)')}
+  </div>
+  `;
+}
+
+function viewChallenges(){
+  return `
+  ${pageHeader('Challenges', 'Gamified ESG challenges to drive employee participation.',
+    `<button class="btn btn-primary" onclick="toast('Challenge creation requires Admin role','info','lock')"><i data-lucide="plus"></i> New Challenge</button>`)}
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
+    ${DATA.challenges.map(c=>`
+      <div class="card card-hover" style="padding:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="pill ${c.category==='Environmental'?'pill-green':c.category==='Social'?'pill-amber':'pill-blue'}">${c.category}</span>
+          <span class="pill ${c.status==='Active'?'pill-green':'pill-gray'}">${c.status}</span>
+        </div>
+        <div style="font-weight:700;font-size:15px;margin-top:10px;">${c.title}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+          <div style="font-size:12px;color:var(--text-2)"><i data-lucide="users" style="width:13px;height:13px;vertical-align:-2px"></i> ${c.participants} joined</div>
+          <div class="pill pill-green">+${c.xp} XP</div>
+        </div>
+        <div style="font-size:11.5px;color:var(--text-3);margin-top:8px;">${c.status==='Active'?`Ends in ${c.endsIn}`:'Challenge ended'}</div>
+        ${c.status==='Active'?`<button class="btn btn-outline" style="width:100%;justify-content:center;margin-top:12px;" onclick="joinChallenge('${c.id}')"><i data-lucide="user-plus"></i> Join Challenge</button>`:''}
+      </div>`).join('')}
+  </div>`;
+}
+function joinChallenge(id){
+  const c = DATA.challenges.find(x=>x.id===id);
+  c.participants++;
+  const me = DATA.employees[0]; me.xp += c.xp;
+  saveData();
+  toast(`Joined "${c.title}" — +${c.xp} XP earned!`, 'success', 'sparkles');
+  navigate('social-challenges');
+}
+
+/* ============ GOVERNANCE ============ */
+function viewPolicies(){
+  return `
+  ${pageHeader('Policies', 'Policy library with acknowledgement tracking across the organization.',
+    `<button class="btn btn-primary" onclick="toast('Policy upload requires Admin role','info','lock')"><i data-lucide="plus"></i> Upload Policy</button>`)}
+  <div class="card" style="overflow:hidden;">
+    <table>
+      <thead><tr><th>Policy</th><th>Category</th><th>Acknowledged</th><th>Due Date</th><th></th></tr></thead>
+      <tbody>
+        ${DATA.policies.map(p=>{
+          const pct = Math.round(p.acknowledged/p.total*100);
+          return `<tr class="row-hover">
+            <td style="font-weight:600">${p.title}</td>
+            <td><span class="pill pill-blue">${p.category}</span></td>
+            <td style="min-width:180px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div class="progress-track" style="flex:1"><div class="progress-fill" style="width:${pct}%"></div></div>
+                <span style="font-size:11.5px;font-weight:700;color:var(--text-2)">${pct}%</span>
+              </div>
+              <div style="font-size:11px;color:var(--text-3);margin-top:3px;">${p.acknowledged} / ${p.total} employees</div>
+            </td>
+            <td>${p.dueDate}</td>
+            <td><button class="btn btn-outline" style="padding:6px 10px;" onclick="acknowledgePolicy('${p.id}')"><i data-lucide="check"></i> Acknowledge</button></td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+function acknowledgePolicy(id){
+  const p = DATA.policies.find(x=>x.id===id);
+  if(p.acknowledged<p.total) p.acknowledged++;
+  saveData(); toast(`You acknowledged "${p.title}"`, 'success', 'file-check-2');
+  navigate('gov-policies');
+}
+
+function viewAudits(){
+  return `
+  ${pageHeader('Audits', 'Internal and external ESG audit history and results.',
+    `<button class="btn btn-primary" onclick="toast('Scheduling requires Admin role','info','lock')"><i data-lucide="plus"></i> Schedule Audit</button>`)}
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
+    ${DATA.audits.map(a=>`
+      <div class="card card-hover" style="padding:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div style="font-weight:700;font-size:14.5px;max-width:70%">${a.title}</div>
+          <span class="pill ${a.result==='Passed'?'pill-green':a.result==='In Progress'?'pill-blue':'pill-amber'}">${a.result}</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--text-2);margin-top:8px;">Auditor: ${a.auditor}</div>
+        <div style="font-size:12px;color:var(--text-3);margin-top:2px;">${a.date}</div>
+        ${a.score!=null?`<div style="margin-top:14px;"><div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:5px;"><span>Audit Score</span><span style="font-weight:700">${a.score}/100</span></div><div class="progress-track"><div class="progress-fill" style="width:${a.score}%"></div></div></div>`:`<div style="margin-top:14px;font-size:12px;color:var(--text-3);">Scoring pending completion</div>`}
+      </div>`).join('')}
+  </div>`;
+}
+
+function viewCompliance(){
+  return `
+  ${pageHeader('Compliance Issues', 'Track and resolve compliance issues with due dates and severity.',
+    `<button class="btn btn-primary" onclick="toast('Only Admins can raise new issues','info','lock')"><i data-lucide="plus"></i> Report Issue</button>`)}
+  <div class="card" style="overflow:hidden;">
+    <table>
+      <thead><tr><th>Issue</th><th>Department</th><th>Severity</th><th>Due Date</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        ${DATA.complianceIssues.map(c=>{
+          const d = deptById(c.departmentId);
+          return `<tr class="row-hover">
+            <td style="font-weight:600">${c.title}</td>
+            <td>${d.name}</td>
+            <td><span class="pill ${c.severity==='High'?'pill-red':c.severity==='Medium'?'pill-amber':'pill-gray'}">${c.severity}</span></td>
+            <td>${c.dueDate}</td>
+            <td><span class="pill ${c.status==='Open'?'pill-red':'pill-blue'}">${c.status}</span></td>
+            <td>${c.status!=='Resolved'?`<button class="btn btn-outline" style="padding:6px 10px;" onclick="resolveIssue('${c.id}')"><i data-lucide="check-check"></i> Resolve</button>`:'—'}</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+function resolveIssue(id){
+  const c = DATA.complianceIssues.find(x=>x.id===id);
+  c.status='Resolved'; saveData();
+  toast(`Marked "${c.title}" as resolved`, 'success', 'shield-check');
+  navigate('gov-compliance');
+}
+
+/* ============ GAMIFICATION ============ */
+function viewLeaderboard(){
+  const sorted = [...DATA.employees].sort((a,b)=>b.xp-a.xp);
+  const deptRank = deptRanking().sort((a,b)=>b.xp-a.xp);
+  return `
+  ${pageHeader('Leaderboards', 'Individual and department rankings by XP earned through ESG engagement.')}
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;" class="dash-grid">
+    <div class="card" style="padding:20px;">
+      <div style="font-weight:700;font-size:14.5px;margin-bottom:16px;">Top Employees</div>
+      ${sorted.map((e,i)=>`
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 0;${i<sorted.length-1?'border-bottom:1px solid var(--border)':''}">
+          <div style="width:24px;font-weight:800;color:${i===0?'#f59e0b':i===1?'#94a3b8':i===2?'#b45309':'var(--text-3)'};">${i<3?['🥇','🥈','🥉'][i]:i+1}</div>
+          <div class="avatar" style="background:linear-gradient(135deg,var(--emerald-500),var(--blue-500))">${e.avatar}</div>
+          <div style="flex:1;">
+            <div style="font-size:13.5px;font-weight:700">${e.name}</div>
+            <div style="font-size:11px;color:var(--text-3)">${e.role} · Level ${e.level}</div>
+          </div>
+          <div class="pill pill-green">${e.xp.toLocaleString()} XP</div>
+        </div>`).join('')}
+    </div>
+    <div class="card" style="padding:20px;">
+      <div style="font-weight:700;font-size:14.5px;margin-bottom:16px;">Department Competition</div>
+      ${deptRank.map((d,i)=>`
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 0;${i<deptRank.length-1?'border-bottom:1px solid var(--border)':''}">
+          <div style="width:24px;font-weight:800;color:var(--text-3)">${i+1}</div>
+          <div style="width:10px;height:10px;border-radius:50%;background:${d.color}"></div>
+          <div style="flex:1;">
+            <div style="font-size:13.5px;font-weight:700">${d.name}</div>
+            <div style="font-size:11px;color:var(--text-3)">${d.employees} employees</div>
+          </div>
+          <div class="pill pill-blue">${d.xp.toLocaleString()} XP</div>
+        </div>`).join('')}
+    </div>
+  </div>
+  <div class="card" style="padding:20px;margin-top:16px;">
+    <div style="font-weight:700;font-size:14.5px;margin-bottom:6px;">Your Level Progress</div>
+    <div style="display:flex;align-items:center;gap:16px;margin-top:12px;">
+      <div class="avatar" style="width:56px;height:56px;font-size:18px;background:linear-gradient(135deg,var(--emerald-500),var(--blue-500))">${STATE.user.avatar}</div>
+      <div style="flex:1;">
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;"><span style="font-weight:700">Level 9</span><span style="color:var(--text-3)">4200 / 5000 XP to Level 10</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:84%"></div></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function viewRewards(){
+  return `
+  ${pageHeader('Rewards', 'Redeem earned XP for real-world rewards.')}
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+    ${DATA.rewards.map(r=>`
+      <div class="card card-hover" style="padding:18px;text-align:center;">
+        <div class="badge-icon scale-hover" style="margin:0 auto 12px;background:linear-gradient(135deg,var(--emerald-400),var(--emerald-700))"><i data-lucide="gift" style="color:#fff;width:24px;height:24px"></i></div>
+        <div style="font-weight:700;font-size:14px;">${r.title}</div>
+        <div style="font-size:12px;color:var(--text-3);margin-top:4px;">${r.stock} in stock</div>
+        <div class="pill pill-green" style="margin-top:12px;">${r.cost} XP</div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:12px;" onclick="redeemReward('${r.id}')">Redeem</button>
+      </div>`).join('')}
+  </div>`;
+}
+function redeemReward(id){
+  const r = DATA.rewards.find(x=>x.id===id);
+  const me = DATA.employees[0];
+  if(me.xp < r.cost){ toast('Not enough XP to redeem this reward','error','alert-circle'); return; }
+  me.xp -= r.cost; r.stock = Math.max(0,r.stock-1);
+  saveData(); toast(`Redeemed "${r.title}"! -${r.cost} XP`, 'success', 'gift');
+  navigate('game-rewards');
+}
+
+function viewBadges(){
+  return `
+  ${pageHeader('Badges', 'Achievements unlocked through consistent ESG engagement.')}
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+    ${DATA.badges.map(b=>`
+      <div class="card card-hover" style="padding:20px;text-align:center;">
+        <div class="badge-icon scale-hover" style="margin:0 auto 14px;background:${b.color}22;"><i data-lucide="${b.icon}" style="color:${b.color};width:26px;height:26px"></i></div>
+        <div style="font-weight:700;font-size:14.5px;">${b.name}</div>
+        <div style="font-size:12px;color:var(--text-3);margin-top:6px;">${b.desc}</div>
+      </div>`).join('')}
+  </div>`;
+}
+
+/* ============ REPORTS ============ */
+function viewReports(){
+  return `
+  ${pageHeader('Reports', 'Generate and export ESG reports for stakeholders and regulators.')}
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:20px;">
+    ${reportCard('Environmental Report', 'Carbon transactions, emission factors, goal progress', 'flame', 'var(--emerald-500)', 'environmental')}
+    ${reportCard('Social Report', 'CSR activities, participation, diversity metrics', 'hand-heart', 'var(--blue-500)', 'social')}
+    ${reportCard('Governance Report', 'Policies, audits, compliance issues', 'shield-check', 'var(--amber-500)', 'governance')}
+    ${reportCard('Summary Report', 'Full weighted ESG scorecard across all pillars', 'file-bar-chart', 'var(--emerald-600)', 'summary')}
+  </div>
+  <div class="card" style="padding:20px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <div style="font-weight:700;font-size:14.5px;">AI Executive Summary</div>
+      <button class="btn btn-outline" onclick="generateExecSummary()"><i data-lucide="sparkles"></i> Generate</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--text-2);margin:0 0 12px;">AI-generated narrative summary of current ESG performance, powered by Gemini.</p>
+    <div id="exec-summary-box" style="font-size:13.5px;line-height:1.7;color:var(--text);padding:14px;background:var(--surface-2);border-radius:10px;min-height:60px;">Click "Generate" to produce an executive summary from live dashboard data.</div>
+  </div>`;
+}
+function reportCard(title, sub, icon, color, key){
+  return `<div class="card card-hover" style="padding:18px;">
+    <div style="width:36px;height:36px;border-radius:10px;background:${color}18;display:flex;align-items:center;justify-content:center;margin-bottom:10px;"><i data-lucide="${icon}" style="color:${color}"></i></div>
+    <div style="font-weight:700;font-size:14px;">${title}</div>
+    <div style="font-size:12px;color:var(--text-3);margin-top:4px;">${sub}</div>
+    <div style="display:flex;gap:8px;margin-top:14px;">
+      <button class="btn btn-outline" style="flex:1;justify-content:center;padding:7px;font-size:12px;" onclick="exportCSV('${key}')"><i data-lucide="sheet" style="width:13px;height:13px"></i> CSV</button>
+      <button class="btn btn-outline" style="flex:1;justify-content:center;padding:7px;font-size:12px;" onclick="toast('PDF export queued — check your downloads shortly (demo)','info','file-text')"><i data-lucide="file-text" style="width:13px;height:13px"></i> PDF</button>
+    </div>
+  </div>`;
+}
+function exportCSV(key){
+  let rows = [], filename='';
+  if(key==='environmental'){ filename='environmental_report.csv'; rows=[['Date','Department','Category','Quantity','CO2e(kg)','Status'], ...DATA.carbonTransactions.map(t=>[t.date, deptById(t.departmentId).name, efById(t.factorId).category, t.quantity, t.co2e, t.status])]; }
+  else if(key==='social'){ filename='social_report.csv'; rows=[['Title','Department','Date','Volunteers','Hours','Status'], ...DATA.csrActivities.map(c=>[c.title, deptById(c.departmentId).name, c.date, c.volunteers, c.hours, c.status])]; }
+  else if(key==='governance'){ filename='governance_report.csv'; rows=[['Policy','Category','Acknowledged','Total','DueDate'], ...DATA.policies.map(p=>[p.title,p.category,p.acknowledged,p.total,p.dueDate])]; }
+  else { const esg = weightedESGScore(); filename='esg_summary_report.csv'; rows=[['Metric','Score'],['Overall ESG Score', esg.overall],['Environmental', esg.e],['Social', esg.s],['Governance', esg.g],['Total CO2e (kg)', totalCO2e().toFixed(1)]]; }
+  const csv = rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+  toast(`Downloaded ${filename}`, 'success', 'download');
+}
+
+/* ============ AI COPILOT - Gemini Integration ============ */
+
+// Helper function to generate mock responses (fallback when proxy is unavailable)
+function generateMockSummary() {
+    const esg = weightedESGScore();
+    const worst = worstDept();
+    const best = bestDept();
+    const openIssues = DATA.complianceIssues.filter(c=>c.status!=='Resolved').length;
+    const ackAvg = Math.round(DATA.policies.reduce((s,p)=>s+p.acknowledged/p.total,0)/DATA.policies.length*100);
+    const totalHours = DATA.csrActivities.reduce((s,c)=>s+c.hours,0);
+    const activeChallenges = DATA.challenges.filter(c=>c.status==='Active').length;
+    
+    const summaries = [
+        `Executive Summary - ESG Performance Report
+
+Overall ESG Score: ${esg.overall}/100 (E:${esg.e}, S:${esg.s}, G:${esg.g})
+
+Environmental: Total emissions stand at ${(totalCO2e()/1000).toFixed(1)} tCO2e. ${worst.name} is the highest-emitting department with ${worst.co2} kg CO2e. Environmental goals show ${DATA.environmentalGoals.reduce((s,g)=>s+g.progress,0)/DATA.environmentalGoals.length}% average progress.
+
+Social: Strong community engagement with ${totalHours} volunteer hours logged and ${activeChallenges} active challenges. Training completion averages ${DATA.trainingCompletion.reduce((s,t)=>s+t.completion,0)/DATA.trainingCompletion.length}%.
+
+Governance: ${ackAvg}% policy acknowledgement completion. ${openIssues} open compliance issues require attention. Audit scores average ${DATA.audits.filter(a=>a.score).reduce((s,a)=>s+a.score,0)/(DATA.audits.filter(a=>a.score).length||1)}%.
+
+Recommendation: Focus on ${worst.name} emissions reduction and prioritize ${DATA.complianceIssues.filter(c=>c.severity==='High' && c.status!=='Resolved').length} high-severity compliance issues.`,
+
+        `Quarterly ESG Update
+
+The organization maintains a weighted ESG score of ${esg.overall}/100, demonstrating solid performance across all pillars.
+
+Environmental: ${(totalCO2e()/1000).toFixed(1)} tCO2e emissions logged. ${DATA.environmentalGoals.length} active goals with ${DATA.environmentalGoals.reduce((s,g)=>s+g.progress,0)/DATA.environmentalGoals.length}% average completion.
+
+Social: ${totalHours} volunteer hours contributed through ${DATA.csrActivities.length} CSR activities. ${activeChallenges} challenges driving employee engagement.
+
+Governance: ${ackAvg}% policy completion rate. ${openIssues} open compliance items being addressed.
+
+Key priorities: Reduce emissions in ${worst.name}, resolve compliance issues, and maintain social engagement momentum.`
+    ];
+    
+    return summaries[Math.floor(Math.random() * summaries.length)];
+}
+
+async function generateExecSummary() {
+    const box = document.getElementById('exec-summary-box');
+    box.innerHTML = `<div class="skeleton" style="height:14px;width:90%;margin-bottom:8px;"></div>
+                    <div class="skeleton" style="height:14px;width:75%;margin-bottom:8px;"></div>
+                    <div class="skeleton" style="height:14px;width:82%;"></div>
+                    <div class="skeleton" style="height:14px;width:60%;margin-top:8px;"></div>`;
+    
+    const esg = weightedESGScore();
+    const worst = worstDept();
+    const best = bestDept();
+    const openIssues = DATA.complianceIssues.filter(c=>c.status!=='Resolved').length;
+    const ackAvg = Math.round(DATA.policies.reduce((s,p)=>s+p.acknowledged/p.total,0)/DATA.policies.length*100);
+    const totalHours = DATA.csrActivities.reduce((s,c)=>s+c.hours,0);
+    const activeChallenges = DATA.challenges.filter(c=>c.status==='Active').length;
+    
+    const prompt = `You are an ESG reporting analyst. Write a crisp 4-5 sentence executive summary for leadership based on this data:
+Overall weighted ESG score: ${esg.overall}/100 (Environmental ${esg.e}, Social ${esg.s}, Governance ${esg.g}).
+Total emissions logged: ${(totalCO2e()/1000).toFixed(1)} tCO2e.
+Highest-emitting department: ${worst.name} (${worst.co2} kg CO2e).
+Best-performing department: ${best.name} (${best.co2} kg CO2e).
+Open compliance issues: ${openIssues}.
+Policy acknowledgement average: ${ackAvg}%.
+Active CSR volunteer hours: ${totalHours}.
+Active challenges: ${activeChallenges}.
+Write in a professional, board-ready tone. No markdown headers, just prose.`;
+
+    try {
+        const response = await fetch(AI_CONFIG.proxyUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt })
+        });
+        
+        if (!response.ok) {
+            throw new Error(`Proxy server returned ${response.status}`);
+        }
+        
+        const data = await response.json();
+        const text = data.content || 'Could not generate summary right now.';
+        box.textContent = text;
+        toast('Executive summary generated successfully!', 'success', 'sparkles');
+    } catch (error) {
+        console.warn('Proxy server error:', error);
+        
+        if (AI_CONFIG.fallbackToMock) {
+            // Use mock response as fallback
+            const mockSummary = generateMockSummary();
+            box.textContent = mockSummary;
+            toast('Using mock summary (proxy server unavailable)', 'info', 'info');
+        } else {
+            box.textContent = 'AI summary is unavailable. Please check that your proxy server is running and try again.';
+            toast('Proxy server error. Check server status.', 'error', 'alert-circle');
+        }
+    }
+}
+
+/* ============ AI COPILOT CHAT ============ */
+let copilotHistory = [];
+
+function viewCopilot(){
+  return `
+  ${pageHeader('AI ESG Copilot', "Ask questions about your organization's environmental, social, and governance data. Powered by Gemini AI.")}
+  <div class="card" style="padding:0;display:flex;flex-direction:column;height:calc(100vh - 220px);">
+    <div id="copilot-messages" style="flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;">
+      ${copilotHistory.length===0? `
+        <div style="text-align:center;margin:auto;color:var(--text-3);">
+          <i data-lucide="sparkles" style="width:32px;height:32px;color:var(--emerald-500)"></i>
+          <div style="font-weight:700;font-size:15px;color:var(--text);margin-top:10px;">Ask the ESG Copilot anything</div>
+          <div style="font-size:12.5px;margin-top:4px;">Try: "How can we reduce emissions?" or "Which department performs worst?"</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;max-width:520px;">
+            ${['How can we reduce emissions?','Which department performs worst?','How do we improve our ESG score?','Generate an ESG report summary'].map(q=>`<button class="btn btn-outline" style="font-size:12px;padding:7px 12px;" onclick="askCopilot('${q.replace(/'/g,"\\'")}')">${q}</button>`).join('')}
+          </div>
+          <div style="margin-top:10px;font-size:11px;color:var(--text-3);">
+            ${AI_CONFIG.proxyUrl.includes('localhost') ? '📡 Connect to local proxy server' : '🌐 Connected to AI service'}
+          </div>
+        </div>` : copilotHistory.map(m=>`
+        <div style="display:flex;${m.role==='user'?'justify-content:flex-end':''}">
+          <div style="max-width:75%;padding:12px 16px;border-radius:14px;font-size:13.5px;line-height:1.6;${m.role==='user'?'background:linear-gradient(135deg,var(--emerald-500),var(--emerald-600));color:#fff;border-bottom-right-radius:4px;':'background:var(--surface-2);border-bottom-left-radius:4px;'}white-space:pre-wrap;">${esc(m.text)}</div>
+        </div>`).join('')}
+    </div>
+    <div style="padding:16px;border-top:1px solid var(--border);display:flex;gap:10px;">
+      <input id="copilot-input" placeholder="Ask about your ESG performance…" onkeydown="if(event.key==='Enter')sendCopilot()"/>
+      <button class="btn btn-primary" onclick="sendCopilot()"><i data-lucide="send"></i></button>
+    </div>
+  </div>`;
+}
+
+function sendCopilot(){
+  const input = document.getElementById('copilot-input');
+  const q = input.value.trim();
+  if(!q) return;
+  input.value='';
+  askCopilot(q);
+}
+
+// Generate mock response for chat (fallback)
+function generateMockChatResponse(q, context) {
+    const esg = weightedESGScore();
+    const worst = worstDept();
+    const best = bestDept();
+    const responses = [
+        `Based on the data, your overall ESG score is ${esg.overall}/100. The environmental pillar scores ${esg.e}, social ${esg.s}, and governance ${esg.g}. ${worst.name} has the highest emissions at ${worst.co2} kg CO2e. Consider focusing on ${worst.name} for improvement.`,
+        
+        `I see that ${best.name} is the best-performing department with ${best.co2} kg CO2e. The organization has ${DATA.challenges.filter(c=>c.status==='Active').length} active challenges with ${DATA.challenges.reduce((s,c)=>s+c.participants,0)} total participants. Engagement seems strong!`,
+        
+        `Looking at the data, there are ${DATA.complianceIssues.filter(c=>c.status!=='Resolved').length} open compliance issues. The policy acknowledgement rate is ${Math.round(DATA.policies.reduce((s,p)=>s+p.acknowledged/p.total,0)/DATA.policies.length*100)}%. I'd recommend prioritizing ${DATA.complianceIssues.filter(c=>c.severity==='High' && c.status!=='Resolved').length} high-severity issues.`
+    ];
+    return responses[Math.floor(Math.random() * responses.length)];
+}
+
+async function askCopilot(q) {
+    copilotHistory.push({role:'user', text:q});
+    navigate('copilot');
+    
+    // Build context from live data
+    const esg = weightedESGScore();
+    const worst = worstDept();
+    const best = bestDept();
+    const openIssues = DATA.complianceIssues.filter(c=>c.status!=='Resolved').length;
+    const ackAvg = Math.round(DATA.policies.reduce((s,p)=>s+p.acknowledged/p.total,0)/DATA.policies.length*100);
+    const totalHours = DATA.csrActivities.reduce((s,c)=>s+c.hours,0);
+    const activeChallenges = DATA.challenges.filter(c=>c.status==='Active').length;
+    
+    const context = `Live EcoSphere ESG platform data:
+- Weighted ESG score: ${esg.overall}/100 (E:${esg.e} S:${esg.s} G:${esg.g})
+- Total emissions: ${(totalCO2e()/1000).toFixed(2)} tCO2e across ${DATA.departments.length} departments
+- Department carbon ranking (best to worst): ${deptRanking().map(d=>d.name+': '+d.co2+'kg').join(', ')}
+- Worst performing department: ${worst.name} (${worst.co2} kg CO2e)
+- Best performing department: ${best.name} (${best.co2} kg CO2e)
+- Open compliance issues: ${openIssues}
+- Policy acknowledgement: ${ackAvg}%
+- Active CSR volunteer hours: ${totalHours}
+- Active challenges: ${activeChallenges}
+- Environmental goals progress: ${DATA.environmentalGoals.map(g=>g.title+': '+g.progress+'%').join('; ')}
+
+Answer the user's question as a helpful ESG analyst copilot. Be specific, use the numbers above, keep it under 120 words, no markdown headers.`;
+
+    const prompt = context + '\n\nUser question: ' + q;
+
+    try {
+        const response = await fetch(AI_CONFIG.proxyUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt })
+        });
+        
+        if (!response.ok) {
+            throw new Error(`Proxy server returned ${response.status}`);
+        }
+        
+        const data = await response.json();
+        const text = data.content || "I couldn't generate a response — please try again.";
+        copilotHistory.push({role:'assistant', text: text});
+    } catch (error) {
+        console.warn('Proxy server error in copilot:', error);
+        
+        if (AI_CONFIG.fallbackToMock) {
+            // Use mock response as fallback
+            const mockResponse = generateMockChatResponse(q, context);
+            copilotHistory.push({role:'assistant', text: mockResponse + ' (mock response - proxy unavailable)'});
+            toast('Using mock responses (proxy server unavailable)', 'info', 'info');
+        } else {
+            copilotHistory.push({role:'assistant', text: "I'm having trouble reaching the AI service. Please check that your proxy server is running and try again."});
+            toast('Proxy server error. Check server status.', 'error', 'alert-circle');
+        }
+    }
+    navigate('copilot');
+}
+
+/* ============ ADMIN ============ */
+function viewAdmin(){
+  return `
+  ${pageHeader('Administration', 'Manage departments, employees, roles, and platform settings.')}
+  <div style="display:flex;gap:8px;margin-bottom:18px;" id="admin-tabs">
+    <div class="tab-btn active" data-tab="depts" onclick="switchAdminTab('depts')">Departments</div>
+    <div class="tab-btn" data-tab="employees" onclick="switchAdminTab('employees')">Employees & Roles</div>
+    <div class="tab-btn" data-tab="settings" onclick="switchAdminTab('settings')">Settings</div>
+  </div>
+  <div id="admin-tab-content">${adminTabDepts()}</div>`;
+}
+function switchAdminTab(tab){
+  document.querySelectorAll('#admin-tabs .tab-btn').forEach(t=>t.classList.toggle('active', t.dataset.tab===tab));
+  const box = document.getElementById('admin-tab-content');
+  box.innerHTML = tab==='depts'? adminTabDepts() : tab==='employees'? adminTabEmployees() : adminTabSettings();
+  lucide.createIcons();
+}
+function adminTabDepts(){
+  const co2 = co2eByDept();
+  return `<div class="card" style="overflow:hidden;">
+    <table><thead><tr><th>Department</th><th>Head</th><th>Employees</th><th>CO₂e Logged</th></tr></thead>
+    <tbody>${DATA.departments.map(d=>`<tr class="row-hover">
+      <td style="display:flex;align-items:center;gap:8px;font-weight:600;"><span style="width:9px;height:9px;border-radius:50%;background:${d.color}"></span>${d.name}</td>
+      <td>${d.head}</td><td>${d.employees}</td><td>${fmt(co2[d.id])} kg</td>
+    </tr>`).join('')}</tbody></table>
+  </div>`;
+}
+function adminTabEmployees(){
+  return `<div class="card" style="overflow:hidden;">
+    <table><thead><tr><th>Name</th><th>Department</th><th>Role</th><th>XP</th><th>Level</th></tr></thead>
+    <tbody>${DATA.employees.map(e=>`<tr class="row-hover">
+      <td style="display:flex;align-items:center;gap:8px;font-weight:600;"><div class="avatar" style="width:26px;height:26px;font-size:10px;background:linear-gradient(135deg,var(--emerald-500),var(--blue-500))">${e.avatar}</div>${e.name}</td>
+      <td>${deptById(e.departmentId).name}</td>
+      <td><span class="pill pill-blue">${e.role}</span></td>
+      <td>${e.xp.toLocaleString()}</td><td>${e.level}</td>
+    </tr>`).join('')}</tbody></table>
+  </div>`;
+}
+function adminTabSettings(){
+  const proxyStatus = AI_CONFIG.proxyUrl.includes('localhost') ? 'Local Proxy' : 'Remote Proxy';
+  return `<div class="card" style="padding:22px;max-width:520px;">
+    <div style="font-weight:700;font-size:14.5px;margin-bottom:16px;">Platform Settings</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);">
+      <div><div style="font-size:13.5px;font-weight:600">Dark Mode</div><div style="font-size:11.5px;color:var(--text-3)">Toggle interface theme</div></div>
+      <button class="btn btn-outline" onclick="STATE.dark=!STATE.dark;render();">${STATE.dark?'Disable':'Enable'}</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);">
+      <div><div style="font-size:13.5px;font-weight:600">AI Proxy Status</div><div style="font-size:11.5px;color:var(--text-3)">${proxyStatus} · ${AI_CONFIG.fallbackToMock ? 'Mock fallback enabled' : 'Mock fallback disabled'}</div></div>
+      <button class="btn btn-outline" onclick="testAIConnection()"><i data-lucide="check"></i> Test</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);">
+      <div><div style="font-size:13.5px;font-weight:600">Email Notifications</div><div style="font-size:11.5px;color:var(--text-3)">Policy reminders, badge unlocks, compliance alerts</div></div>
+      <button class="btn btn-outline" onclick="toast('Email notification preferences saved','success','mail')">Configure</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;">
+      <div><div style="font-size:13.5px;font-weight:600">Reset Demo Data</div><div style="font-size:11.5px;color:var(--text-3)">Restore original seed data</div></div>
+      <button class="btn btn-outline" onclick="resetDemo()">Reset</button>
+    </div>
+  </div>`;
+}
+
+async function testAIConnection() {
+    toast('Testing AI proxy connection...', 'info', 'info');
+    try {
+        const response = await fetch(AI_CONFIG.proxyUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ 
+                prompt: 'Say "Connection successful" in exactly 3 words.' 
+            })
+        });
+        
+        if (response.ok) {
+            const data = await response.json();
+            toast('✅ AI proxy connected successfully!', 'success', 'check-check');
+        } else {
+            toast(`❌ Proxy error: ${response.status} - ${response.statusText}`, 'error', 'alert-circle');
+        }
+    } catch (error) {
+        toast('❌ Cannot connect to AI proxy server. Make sure it\'s running.', 'error', 'alert-circle');
+        console.error('Connection test error:', error);
+    }
+}
+
+function resetDemo(){
+  localStorage.removeItem(LS_KEY); DATA = seedData(); saveData(); copilotHistory=[];
+  toast('Demo data reset to defaults', 'success', 'refresh-ccw'); navigate('dashboard');
+}
+
+/* ============ CHARTS ============ */
+function destroyCharts(){ Object.values(STATE.charts).forEach(c=>c && c.destroy()); STATE.charts={}; }
+function getCSSVar(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+function initCharts(){
+  destroyCharts();
+  const textColor = getCSSVar('--text-2');
+  Chart.defaults.color = textColor;
+  Chart.defaults.font.family = 'Inter';
+  Chart.defaults.borderColor = getCSSVar('--border');
+
+  const trendCanvas = document.getElementById('chart-carbon-trend');
+  if(trendCanvas){
+    const t = co2eTrend();
+    STATE.charts.trend = new Chart(trendCanvas, {
+      type:'line',
+      data:{ labels:t.labels, datasets:[{ label:'CO₂e (kg)', data:t.values, borderColor:'#ef4444', backgroundColor:'rgba(239,68,68,.08)', fill:true, tension:.4, pointRadius:3, pointBackgroundColor:'#ef4444' }] },
+      options:{ responsive:true, plugins:{legend:{display:false}}, scales:{ y:{beginAtZero:true, grid:{color:getCSSVar('--border')}}, x:{grid:{display:false}} } }
+    });
+  }
+  const esgCanvas = document.getElementById('chart-esg-breakdown');
+  if(esgCanvas){
+    const esg = weightedESGScore();
+    STATE.charts.esg = new Chart(esgCanvas, {
+      type:'doughnut',
+      data:{ labels:['Environmental','Social','Governance'], datasets:[{ data:[esg.e, esg.s, esg.g], backgroundColor:['#10b981','#3b82f6','#f59e0b'], borderWidth:0 }] },
+      options:{ responsive:true, cutout:'70%', plugins:{legend:{display:false}} }
+    });
+  }
+  const csrCanvas = document.getElementById('chart-csr');
+  if(csrCanvas){
+    STATE.charts.csr = new Chart(csrCanvas, {
+      type:'bar',
+      data:{ labels: DATA.csrActivities.map(c=>c.date.slice(5)), datasets:[{ label:'Volunteer Hours', data: DATA.csrActivities.map(c=>c.hours), backgroundColor:'#10b981', borderRadius:6 }] },
+      options:{ responsive:true, plugins:{legend:{display:false}}, scales:{ y:{beginAtZero:true, grid:{color:getCSSVar('--border')}}, x:{grid:{display:false}} } }
+    });
+  }
+  const genderCanvas = document.getElementById('chart-gender');
+  if(genderCanvas){
+    const dm = DATA.diversityMetrics.genderRatio;
+    STATE.charts.gender = new Chart(genderCanvas, {
+      type:'pie',
+      data:{ labels:['Male','Female','Other'], datasets:[{ data:[dm.male,dm.female,dm.other], backgroundColor:['#3b82f6','#f59e0b','#10b981'], borderWidth:0 }] },
+      options:{ responsive:true, plugins:{legend:{position:'bottom'}} }
+    });
+  }
+}
+
+function afterRenderShell(){
+  animateCounters();
+  initCharts();
+}
+
+/* ============ INIT ============ */
+saveData();
+render();
+</script>
+</body>
+</html>
